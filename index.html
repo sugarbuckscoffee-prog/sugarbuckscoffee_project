@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI時短術オンライン講座</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #2c5f2e;
+      --accent:  #97bc62;
+      --light:   #f4f9f0;
+      --dark:    #1a1a1a;
+      --gray:    #6b7280;
+      --white:   #ffffff;
+    }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--primary);
+      color: var(--white);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header .logo { font-size: 1.1rem; font-weight: 700; letter-spacing: .05em; }
+    header nav a {
+      color: var(--white);
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: .9rem;
+      opacity: .85;
+      transition: opacity .2s;
+    }
+    header nav a:hover { opacity: 1; }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #3d7a40 60%, var(--accent) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 96px 24px 80px;
+    }
+    .hero .tag {
+      display: inline-block;
+      background: rgba(255,255,255,.2);
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      opacity: .9;
+      max-width: 540px;
+      margin: 0 auto 40px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--white);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 36px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 14px rgba(0,0,0,.15);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+      margin-left: 12px;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+
+    /* ── Section common ── */
+    section { padding: 72px 24px; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .section-title {
+      text-align: center;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--gray);
+      margin-bottom: 48px;
+      font-size: .95rem;
+    }
+
+    /* ── Problem ── */
+    .problem { background: var(--light); }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .problem-card {
+      background: var(--white);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 20px 20px;
+      font-size: .95rem;
+    }
+    .problem-card::before { content: "😓 "; }
+
+    /* ── Features ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 28px;
+    }
+    .feature-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-align: center;
+      transition: box-shadow .2s;
+    }
+    .feature-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+    .feature-card .icon { font-size: 2.4rem; margin-bottom: 14px; }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+    .feature-card p { color: var(--gray); font-size: .9rem; }
+
+    /* ── Courses ── */
+    .courses { background: var(--light); }
+    .course-list { display: grid; gap: 16px; }
+    .course-item {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .course-item .num {
+      min-width: 42px;
+      height: 42px;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: .9rem;
+    }
+    .course-item h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .course-item p { color: var(--gray); font-size: .875rem; }
+    .badge {
+      margin-left: auto;
+      white-space: nowrap;
+      background: var(--accent);
+      color: var(--white);
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* ── CTA ── */
+    .cta {
+      background: var(--primary);
+      color: var(--white);
+      text-align: center;
+    }
+    .cta h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 14px; }
+    .cta p { opacity: .85; margin-bottom: 36px; font-size: 1rem; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.5);
+      text-align: center;
+      padding: 28px 24px;
+      font-size: .85rem;
+    }
+
+    @media (max-width: 600px) {
+      .course-item { flex-wrap: wrap; }
+      .badge { margin-left: 0; }
+      header nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <span class="logo">AI時短術オンライン講座</span>
+  <nav>
+    <a href="#features">特徴</a>
+    <a href="#courses">講座一覧</a>
+    <a href="#cta">無料登録</a>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="tag">🚀 2026年 新サービス開始予定</div>
+  <h1>AIで、あなたの1日を<br>2倍にする。</h1>
+  <p>ChatGPT・Claude・Gemini を使いこなして、業務・学習・副業を劇的に効率化するオンライン講座です。</p>
+  <a href="#cta" class="btn">無料で事前登録する</a>
+  <a href="#courses" class="btn btn-outline">講座を見る</a>
+</section>
+
+<!-- Problem -->
+<section class="problem">
+  <div class="section-inner">
+    <h2 class="section-title">こんなお悩みはありませんか？</h2>
+    <p class="section-sub">AIに興味はあるけど、うまく活用できていない…</p>
+    <div class="problem-grid">
+      <div class="problem-card">AIツールを触ってみたけど、何に使えばいいかわからない</div>
+      <div class="problem-card">プロンプトを入力しても、思い通りの結果が出ない</div>
+      <div class="problem-card">毎日の作業が多くて、新しいスキルを学ぶ時間がない</div>
+      <div class="problem-card">周りはAIを使いこなしているのに、自分だけ取り残される気がする</div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features" id="features">
+  <div class="section-inner">
+    <h2 class="section-title">この講座が選ばれる3つの理由</h2>
+    <p class="section-sub">すぐに使える・すぐに変わる実践型カリキュラム</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="icon">⚡</div>
+        <h3>即日使えるスキル</h3>
+        <p>難しい理論より「今日から使える技術」を優先。受講した翌日から業務で活かせます。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🎯</div>
+        <h3>目的別カリキュラム</h3>
+        <p>業務効率化・副業・クリエイティブなど、あなたのゴールに合わせた講座を選べます。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🤝</div>
+        <h3>質問し放題サポート</h3>
+        <p>わからない点はコミュニティで質問OK。講師と仲間と一緒に学べる環境を用意します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Courses -->
+<section class="courses" id="courses">
+  <div class="section-inner">
+    <h2 class="section-title">講座ラインナップ（予定）</h2>
+    <p class="section-sub">初級から中級まで、ステップアップできる5講座</p>
+    <div class="course-list">
+      <div class="course-item">
+        <div class="num">01</div>
+        <div>
+          <h3>AIプロンプト基礎講座</h3>
+          <p>効果的な指示文の書き方・生成AIの基本操作をマスター</p>
+        </div>
+        <span class="badge">初級</span>
+      </div>
+      <div class="course-item">
+        <div class="num">02</div>
+        <div>
+          <h3>業務効率化AI実践講座</h3>
+          <p>メール・資料作成・スケジュール管理へのAI応用術</p>
+        </div>
+        <span class="badge">初〜中級</span>
+      </div>
+      <div class="course-item">
+        <div class="num">03</div>
+        <div>
+          <h3>AI×副業スタートアップ講座</h3>
+          <p>AIを使ったコンテンツ販売・サービス立ち上げの実践ガイド</p>
+        </div>
+        <span class="badge">中級</span>
+      </div>
+      <div class="course-item">
+        <div class="num">04</div>
+        <div>
+          <h3>画像生成AI活用講座</h3>
+          <p>Midjourney / DALL·E を使ったクリエイティブ制作の基礎</p>
+        </div>
+        <span class="badge">初〜中級</span>
+      </div>
+      <div class="course-item">
+        <div class="num">05</div>
+        <div>
+          <h3>AIリサーチ＆情報整理術</h3>
+          <p>情報収集・分析・レポート作成を自動化するAI活用法</p>
+        </div>
+        <span class="badge">中級</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <div class="section-inner">
+    <h2>まずは無料で事前登録</h2>
+    <p>サービス開始の最新情報・先行割引クーポンをお届けします。<br>登録は30秒・完全無料です。</p>
+    <form style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;" onsubmit="return false;">
+      <input
+        type="email"
+        placeholder="メールアドレスを入力"
+        style="padding:12px 18px;border-radius:8px;border:none;font-size:1rem;min-width:260px;outline:none;"
+      />
+      <button type="submit" class="btn" style="cursor:pointer;border:none;">無料で登録する</button>
+    </form>
+    <p style="margin-top:16px;font-size:.8rem;opacity:.6;">※ スパムメールは一切送りません。いつでも登録解除できます。</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2026 AI時短術オンライン講座 &nbsp;|&nbsp; sugarbuckscoffee</p>
+</footer>
+
+</body>
+</html>
